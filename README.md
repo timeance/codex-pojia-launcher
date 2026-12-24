@@ -53,6 +53,7 @@ MyProject/
 ├── codex-api.cmd                  # 启动入口（双击或终端运行）
 └── .codex-cli-launcher/
     ├── codex-api.ps1              # 启动脚本
+    ├── prompt-update.ps1          # 提示词检查与更新
     └── cli-home/                  # 独立 CODEX_HOME
         ├── config.toml            # API 与模型配置
         ├── api-key.dpapi          # 首次填写 Key 后自动生成（本机加密）
@@ -110,6 +111,8 @@ requires_openai_auth = false
 ```powershell
 .\codex-api.cmd                # 正常启动（选提示词并进入 Codex CLI）
 .\codex-api.cmd -Check         # 检查 CLI 版本、配置/Key 文件是否存在，以及提示词完整性
+.\codex-api.cmd -CheckUpdate   # 只检查 GitHub 上的提示词清单，不安装
+.\codex-api.cmd -Update        # 更新提示词并退出，不启动 Codex
 .\codex-api.cmd -Preview       # 预览菜单选择与最终启动参数（不读 Key、不发请求、不保存选择）
 .\codex-api.cmd -ConfigureKey  # 重新填写并加密保存本机 API Key
 ```
@@ -156,9 +159,19 @@ Set-Location $env:TEMP
 
 由于 `api-key.dpapi` 绑定当前 Windows 账户，无法跨设备或跨账户解密。请在新设备上从本仓库重新安装，并在首次启动时重新填写 API Key。
 
-### 升级已有安装
+### 一键更新提示词
 
-安装脚本默认不会覆盖已有启动器。如需升级，建议先备份现有目录，再仅替换启动器脚本与 `prompts` 目录，保留你原有的 `config.toml`、`api-key.dpapi` 和 `last-prompt.txt`。
+正常启动时会通过 HTTPS 检查本仓库 `main` 分支的提示词清单，网络等待上限为 2 秒。发现差异只提示，不自动安装；网络不可用时继续使用本地菜单。`-Check`、`-Preview` 和 `-ConfigureKey` 不检查更新。
+
+在入口所在目录运行 `.\codex-api.cmd -Update`，下次启动生效。若只想检查，运行 `.\codex-api.cmd -CheckUpdate`。这两个参数请单独使用；手动检查或更新失败时返回非零退出码。检查只比较清单，验证本地文件请用 `-Check`。
+
+更新只从 `timeance/codex-pojia-launcher` 下载清单及缺少的提示词，不下载或执行远端脚本，不读取 API Key，不更改配置、上次选择、Skills 或会话。所有提示词通过 SHA-256 校验后才切换清单。同名文件内容不一致时会停止，先备份并移走冲突文件再重试。旧版文件不会被删除。
+
+清单变更时会打印 `cli-home\prompts\manifest.<编号>.bak` 的备份路径。如需回退，退出启动器，将对应备份复制为同目录的 `manifest.json`，再运行 `.\codex-api.cmd -Check`。
+
+### 旧版首次接入
+
+旧启动器不识别 `-Update`，请先备份原脚本和 `cli-home\prompts`。从新版仓库 `assets\runtime` 中仅复制 `codex-api.ps1` 和 `prompt-update.ps1` 到原 `codex-api.ps1` 所在目录（标准安装为 `.codex-cli-launcher`），再运行入口的 `-Update`。多个 CMD 共用同一运行目录时只需接入一次。不要覆盖整个 `cli-home` 或重新运行安装脚本；缺失的配置和密钥无法通过提示词更新恢复。
 
 ## 常见问题
 
