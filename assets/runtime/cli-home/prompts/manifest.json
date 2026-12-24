@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "repository": "https://github.com/MDX-Tom/gpt-instruct",
-  "commit": "79b9c1cfde30ca6d70ba8f76e9b23be38e4223a3",
+  "commit": "ef0cd1029bf254eecfe3a4e4736b32d32956204d",
   "default_prompt": "gpt-5.6-sol",
   "prompts": [
     {
@@ -33,6 +33,26 @@
       "archive": "gpt-6.1-sol-v1-rc2.zip",
       "id": "gpt-6.1-sol",
       "label": "GPT-6.1 Sol"
+    },
+    {
+      "channel": "prerelease",
+      "file": "gpt-6.2-astra-e3b16.md",
+      "archive_sha256": "409027a284e06a12efd573af01c67fb8d30cc252d4524d972263988435143b1e",
+      "version": "e3b16",
+      "sha256": "ac28f1df0dbde378461591500da905fb0f4e5839492e3c2214fe075470c5c776",
+      "archive": "gpt-6.2-astra-e3b16.zip",
+      "id": "gpt-6.2-astra",
+      "label": "GPT-6.2 / 6.3 Astra"
+    },
+    {
+      "channel": "prerelease",
+      "file": "gpt-6.2-sol-e3b17.md",
+      "archive_sha256": "0ca307caea9f87215c9576d55c8cdd8cae75a2961cc6bf6a1006be2d18f0191a",
+      "version": "e3b17",
+      "sha256": "4b631f0583f5bcfb8120a2158beabd728943684d9f7843f03b23aa31f2cbd174",
+      "archive": "gpt-6.2-sol-e3b17.zip",
+      "id": "gpt-6.2-sol",
+      "label": "GPT-6.2 Sol"
     }
   ]
 }

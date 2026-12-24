@@ -42,7 +42,7 @@ description: 在 Windows 上为 Codex CLI 安装或迁移带 gpt-instruct 提示
 
 - **工作目录与便携性**：`codex-api.cmd` 始终以自身所在目录为主工作目录。同账户迁移目录时，必须将 `codex-api.cmd` 与 `.codex-cli-launcher` 一起移动。
 - **环境隔离**：独立 `cli-home` 位于 `.codex-cli-launcher` 下，不修改桌面端 Codex 配置、全局环境变量或 `PATH`。
-- **提示词版本**：默认项为 `GPT-5.6 Sol v45`（稳定版），另含 `GPT-6 Astra v2-rc1` 与 `GPT-6.1 Sol v1-rc2`（预发布版）。名称仅作提示词适配标签，不代表模型切换或效果承诺；会话内切换 `/model` 不会重新触发菜单。
+- **提示词版本**：默认项为 `GPT-5.6 Sol v45`（稳定版）。其余通用预发布版见 [提示词菜单](README.md#提示词菜单)，其中 GPT-6.2 Astra 与 GPT-6.3 Astra 共用 `e3b16`。名称仅作提示词适配标签，不代表模型切换或效果承诺；会话内切换 `/model` 不会重新触发菜单。
 - **参数传递与 Key 维护**：`-ConfigureKey` 用于重新录入本机 Key。启动器自己的参数优先解析，`--help`、`--model` 等已验证参数可继续传给 CLI；`-c` 会产生参数歧义，`--config` 会被识别为 `-ConfigureKey`，因此配置调整应编辑独立的 `config.toml`。排障时一并核对用户传入的参数。
 - **打包与隐私红线**：打包分发时仅包含本 Skill 的脚本与 `assets`，严禁复制运行目录中的 `api-key.dpapi`、认证文件、会话记录、历史记录或日志。不自动打包其他外部 Skill，避免携带失效的跨设备符号链接或目录联接（Junction）。
 

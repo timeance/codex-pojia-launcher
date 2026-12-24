@@ -19,6 +19,8 @@
 | 1 | GPT-5.6 Sol | v45 | 稳定版（首次直接回车默认） |
 | 2 | GPT-6 Astra | v2-rc1 | 预发布版 |
 | 3 | GPT-6.1 Sol | v1-rc2 | 预发布版 |
+| 4 | GPT-6.2 / 6.3 Astra | e3b16 | 预发布版，两个模型共用同一份提示词 |
+| 5 | GPT-6.2 Sol | e3b17 | 预发布版 |
 
 - 首次启动直接回车默认选择 `GPT-5.6 Sol`，之后每次启动都会自动记住上次的选择。
 - 提示词在每次启动时通过 `model_instructions_file` 临时传入，不会修改 `model` 或 `model_reasoning_effort`。
