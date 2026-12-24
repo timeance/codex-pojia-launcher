@@ -2,6 +2,8 @@
     [string]$WorkingDirectory = (Get-Location).Path,
     [switch]$ConfigureKey,
     [switch]$Check,
+    [switch]$CheckUpdate,
+    [switch]$Update,
     [switch]$Preview,
     [Parameter(ValueFromRemainingArguments = $true)]
     [string[]]$CodexArguments
@@ -10,6 +12,14 @@ $ErrorActionPreference = 'Stop'
 $cliHome = Join-Path $PSScriptRoot 'cli-home'
 $keyPath = Join-Path $cliHome 'api-key.dpapi'
 $selectionPath = Join-Path $cliHome 'last-prompt.txt'
+if ($Update -or $CheckUpdate) {
+    if (($Update -and $CheckUpdate) -or $ConfigureKey -or $Check -or $Preview -or $CodexArguments) {
+        throw '请单独使用 -Update 或 -CheckUpdate。'
+    }
+    . (Join-Path $PSScriptRoot 'prompt-update.ps1')
+    Invoke-PromptUpdate -HomePath $cliHome -Apply:$Update
+    exit 0
+}
 $manifest = Get-Content -LiteralPath (Join-Path $cliHome 'prompts\manifest.json') -Raw -Encoding UTF8 | ConvertFrom-Json
 $options = @($manifest.prompts)
 if (-not (Test-Path -LiteralPath $WorkingDirectory -PathType Container)) { throw '工作目录不存在，请检查路径是否正确。' }
@@ -39,6 +49,14 @@ function Save-ApiKey {
     Write-Host 'API Key 已使用当前 Windows 账户加密保存。'
 }
 if ($ConfigureKey) { Save-ApiKey; exit 0 }
+if (-not $Preview) {
+    try {
+        . (Join-Path $PSScriptRoot 'prompt-update.ps1')
+        Invoke-PromptUpdate -HomePath $cliHome -Automatic
+    } catch {
+        Write-Verbose '无法检查提示词更新，继续使用本地版本。'
+    }
+}
 $defaultIndex = 0
 if (Test-Path -LiteralPath $selectionPath) {
     $lastId = (Get-Content -LiteralPath $selectionPath -Raw -Encoding UTF8).Trim()
